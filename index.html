@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zoharn Speaks — Oracle of the Craft</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #c8a96e;
+      --gold-dim: #8a6a3a;
+      --gold-ghost: rgba(200,169,110,0.12);
+      --bg: #0c0a06;
+      --bg2: #13100a;
+      --bg3: #1a1508;
+      --border: #2e2410;
+      --border-bright: #3a2e18;
+      --text: #d4b896;
+      --text-dim: #8a7050;
+      --text-ghost: #4a3e28;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Crimson Pro', Georgia, serif;
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background-image:
+        radial-gradient(ellipse 80% 40% at 50% 0%, #1e150844 0%, transparent 60%),
+        url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpolygon points='40,4 76,68 4,68' fill='none' stroke='%23c8a96e' stroke-opacity='0.018' stroke-width='1'/%3E%3C/svg%3E");
+    }
+
+    /* ── Header ── */
+    header {
+      width: 100%;
+      max-width: 820px;
+      padding: 52px 24px 28px;
+      text-align: center;
+      position: relative;
+    }
+
+    .eye-wrap {
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .eye-svg { filter: drop-shadow(0 0 14px rgba(200,169,110,0.5)); }
+    .eye-svg.pulse { animation: eyePulse 2.5s ease-in-out infinite; }
+
+    @keyframes eyePulse {
+      0%, 100% { filter: drop-shadow(0 0 8px rgba(200,169,110,0.3)); }
+      50%       { filter: drop-shadow(0 0 28px rgba(200,169,110,0.7)); }
+    }
+
+    h1 {
+      font-family: 'Cinzel', 'Times New Roman', serif;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      color: var(--gold);
+      text-shadow: 0 0 40px rgba(200,169,110,0.3), 0 2px 6px #00000099;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .subtitle-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+    .subtitle-line { height: 1px; width: 60px; }
+    .subtitle-line.l { background: linear-gradient(to right, transparent, rgba(200,169,110,0.4)); }
+    .subtitle-line.r { background: linear-gradient(to left,  transparent, rgba(200,169,110,0.4)); }
+    .subtitle-text {
+      font-size: 0.68rem;
+      letter-spacing: 0.32em;
+      color: var(--text-ghost);
+      text-transform: uppercase;
+      font-family: 'Cinzel', serif;
+    }
+
+    .tagline {
+      font-size: 0.88rem;
+      color: var(--text-ghost);
+      letter-spacing: 0.05em;
+      font-style: italic;
+    }
+    .tagline a { color: var(--gold-dim); text-decoration: none; border-bottom: 1px solid rgba(138,106,58,0.4); }
+
+    /* ── Divider ── */
+    .divider {
+      width: 100%;
+      max-width: 820px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .divider-line { flex: 1; height: 1px; }
+    .divider-line.l { background: linear-gradient(to right, transparent, rgba(200,169,110,0.2)); }
+    .divider-line.r { background: linear-gradient(to left,  transparent, rgba(200,169,110,0.2)); }
+    .divider-gem { color: rgba(200,169,110,0.3); font-size: 1.1rem; }
+
+    /* ── Sample Questions ── */
+    #samples {
+      width: 100%;
+      max-width: 820px;
+      padding: 0 24px 28px;
+    }
+    .samples-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.28em;
+      color: var(--text-ghost);
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 14px;
+      font-family: 'Cinzel', serif;
+    }
+    .samples-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 10px;
+    }
+    .sample-btn {
+      background: linear-gradient(135deg, var(--bg3), var(--bg2));
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 11px 14px;
+      color: var(--text-dim);
+      font-size: 0.84rem;
+      font-family: 'Crimson Pro', Georgia, serif;
+      text-align: left;
+      cursor: pointer;
+      line-height: 1.5;
+      transition: all 0.18s ease;
+      letter-spacing: 0.01em;
+    }
+    .sample-btn:hover {
+      border-color: rgba(200,169,110,0.35);
+      color: var(--gold);
+      background: linear-gradient(135deg, #201808, #181208);
+    }
+
+    /* ── Messages ── */
+    #messages {
+      width: 100%;
+      max-width: 820px;
+      padding: 0 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      flex: 1;
+    }
+
+    .msg-user {
+      display: flex;
+      justify-content: flex-end;
+    }
+    .msg-user-bubble {
+      max-width: 72%;
+      background: linear-gradient(135deg, #1e1508, #151008);
+      border: 1px solid #3a2810;
+      border-radius: 8px 8px 2px 8px;
+      padding: 13px 17px;
+      font-size: 0.93rem;
+      color: #c8a896;
+      line-height: 1.65;
+    }
+    .msg-label {
+      font-size: 0.62rem;
+      letter-spacing: 0.22em;
+      color: var(--text-ghost);
+      display: block;
+      margin-bottom: 7px;
+      text-transform: uppercase;
+      font-family: 'Cinzel', serif;
+    }
+
+    .msg-oracle {
+      width: 100%;
+      background: linear-gradient(135deg, #16120a, #100e07);
+      border: 1px solid var(--border);
+      border-left: 3px solid rgba(200,169,110,0.45);
+      border-radius: 0 8px 8px 0;
+      padding: 20px 22px;
+      font-size: 0.92rem;
+      line-height: 1.9;
+      color: #c8b898;
+      white-space: pre-wrap;
+    }
+    .msg-oracle-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .msg-oracle-header-line-l { width: 22px; height: 1px; background: rgba(200,169,110,0.35); }
+    .msg-oracle-header-line-r { flex: 1; height: 1px; background: linear-gradient(to right, rgba(200,169,110,0.2), transparent); }
+    .msg-oracle-name {
+      font-size: 0.62rem;
+      letter-spacing: 0.28em;
+      color: rgba(200,169,110,0.6);
+      text-transform: uppercase;
+      font-family: 'Cinzel', serif;
+    }
+
+    .sources-row {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .source-chip {
+      font-size: 0.72rem;
+      color: var(--gold-dim);
+      background: rgba(200,169,110,0.07);
+      border: 1px solid rgba(200,169,110,0.18);
+      border-radius: 3px;
+      padding: 3px 9px;
+      text-decoration: none;
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.05em;
+      transition: all 0.15s;
+    }
+    .source-chip:hover { background: rgba(200,169,110,0.14); color: var(--gold); }
+
+    /* ── Thinking ── */
+    .thinking {
+      width: 100%;
+      background: linear-gradient(135deg, #16120a, #100e07);
+      border: 1px solid var(--border);
+      border-left: 3px solid rgba(200,169,110,0.2);
+      border-radius: 0 8px 8px 0;
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .dots { display: flex; gap: 6px; }
+    .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      animation: dotPulse 1.4s ease-in-out infinite;
+    }
+    .dot:nth-child(2) { animation-delay: 0.2s; }
+    .dot:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes dotPulse {
+      0%, 80%, 100% { opacity: 0.2; transform: scale(0.8); }
+      40%           { opacity: 1;   transform: scale(1.2); }
+    }
+    .thinking-label {
+      font-size: 0.74rem;
+      color: var(--text-ghost);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-family: 'Cinzel', serif;
+    }
+
+    /* ── Error ── */
+    .error-msg {
+      padding: 15px 19px;
+      background: #1a0808;
+      border: 1px solid #4a1515;
+      border-radius: 6px;
+      color: #b07060;
+      font-size: 0.86rem;
+    }
+
+    /* ── Input ── */
+    #input-area {
+      width: 100%;
+      max-width: 820px;
+      padding: 24px;
+      position: sticky;
+      bottom: 0;
+      background: linear-gradient(to top, var(--bg) 75%, transparent);
+    }
+    .input-wrap {
+      display: flex;
+      gap: 10px;
+      align-items: flex-end;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 12px 12px 17px;
+      transition: border-color 0.2s;
+    }
+    .input-wrap:focus-within { border-color: rgba(200,169,110,0.35); }
+    #question {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-size: 0.93rem;
+      font-family: 'Crimson Pro', Georgia, serif;
+      resize: none;
+      line-height: 1.65;
+      max-height: 120px;
+      overflow-y: auto;
+    }
+    #question::placeholder { color: var(--text-ghost); }
+    #send-btn {
+      background: linear-gradient(135deg, #8a6a2a, var(--gold));
+      border: none;
+      border-radius: 6px;
+      padding: 9px 22px;
+      color: #0c0a06;
+      font-size: 0.76rem;
+      font-family: 'Cinzel', Georgia, serif;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: all 0.18s;
+    }
+    #send-btn:disabled {
+      background: linear-gradient(135deg, #1e1a10, #181408);
+      color: var(--text-ghost);
+      cursor: default;
+    }
+    #send-btn:not(:disabled):hover { filter: brightness(1.12); }
+    .input-footer {
+      text-align: center;
+      font-size: 0.63rem;
+      color: var(--text-ghost);
+      letter-spacing: 0.12em;
+      margin-top: 10px;
+      text-transform: uppercase;
+      font-family: 'Cinzel', serif;
+    }
+    .input-footer a { color: var(--text-ghost); text-decoration: none; border-bottom: 1px solid rgba(74,62,40,0.5); }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--border-bright); }
+
+    /* ── Config Banner ── */
+    #config-banner {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 24px 16px;
+      padding: 12px 18px;
+      background: #0e1408;
+      border: 1px solid #2a3a14;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      color: #7a9050;
+      display: none;
+    }
+    #config-banner.visible { display: block; }
+    #config-banner a { color: #a0b870; }
+
+    /* ── Anchor scroll ── */
+    #bottom { height: 1px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="eye-wrap">
+      <svg class="eye-svg" id="eye" viewBox="0 0 120 72" width="100" height="60">
+        <ellipse cx="60" cy="36" rx="57" ry="33" fill="none" stroke="#c8a96e" stroke-width="1.8"/>
+        <circle  cx="60" cy="36" r="19" fill="none" stroke="#c8a96e" stroke-width="1.4"/>
+        <circle  cx="60" cy="36" r="9.5" fill="#c8a96e" opacity="0.85"/>
+        <circle  cx="65" cy="31" r="3" fill="#0c0a06"/>
+        <!-- rays -->
+        <g stroke="#c8a96e" stroke-width="1" opacity="0.45">
+          <line x1="60" y1="13" x2="60" y2="6"/>
+          <line x1="79" y1="19" x2="84" y2="13"/>
+          <line x1="90" y1="36" x2="97" y2="36"/>
+          <line x1="79" y1="53" x2="84" y2="59"/>
+          <line x1="60" y1="59" x2="60" y2="66"/>
+          <line x1="41" y1="53" x2="36" y2="59"/>
+          <line x1="30" y1="36" x2="23" y2="36"/>
+          <line x1="41" y1="19" x2="36" y2="13"/>
+        </g>
+      </svg>
+    </div>
+    <h1>Zoharn Speaks</h1>
+    <div class="subtitle-row">
+      <div class="subtitle-line l"></div>
+      <span class="subtitle-text">Oracle of the Craft</span>
+      <div class="subtitle-line r"></div>
+    </div>
+    <p class="tagline">
+      Wisdom drawn from the archives of
+      <a href="https://sacred-texts.com/mas/" target="_blank" rel="noopener">sacred-texts.com</a>
+      · Powered by Ollama
+    </p>
+  </header>
+
+  <div class="divider">
+    <div class="divider-line l"></div>
+    <span class="divider-gem">✦</span>
+    <div class="divider-line r"></div>
+  </div>
+
+  <div id="config-banner">
+    ⚠ Ollama not reachable. Set the <strong>OLLAMA_URL</strong> environment variable in Netlify to your Ollama instance URL. <a href="#readme">See setup instructions →</a>
+  </div>
+
+  <div id="samples">
+    <p class="samples-label">Seek the mysteries</p>
+    <div class="samples-grid" id="samples-grid"></div>
+  </div>
+
+  <div id="messages"></div>
+
+  <div id="input-area">
+    <div class="input-wrap">
+      <textarea id="question" rows="1" placeholder="Ask of the Craft... (Enter to send)"></textarea>
+      <button id="send-btn" disabled>Seek</button>
+    </div>
+    <p class="input-footer">
+      All wisdom sourced from
+      <a href="https://sacred-texts.com/mas/" target="_blank" rel="noopener">sacred-texts.com</a>
+      · Masonic Archives · Running on Ollama
+    </p>
+  </div>
+
+  <div id="bottom"></div>
+
+  <script>
+    const SAMPLE_QUESTIONS = [
+      "What is the meaning of the Square and Compass?",
+      "Who was Hiram Abiff and what is his significance?",
+      "What are the three degrees of Freemasonry?",
+      "What does the All-Seeing Eye symbolize?",
+      "What does Albert Pike say about the Letter G?",
+      "What is the significance of Solomon's Temple?",
+    ];
+
+    const messagesEl  = document.getElementById("messages");
+    const samplesEl   = document.getElementById("samples");
+    const samplesGrid = document.getElementById("samples-grid");
+    const questionEl  = document.getElementById("question");
+    const sendBtn     = document.getElementById("send-btn");
+    const eyeEl       = document.getElementById("eye");
+    const configBanner = document.getElementById("config-banner");
+
+    let conversationHistory = [];
+    let loading = false;
+
+    // Build sample buttons
+    SAMPLE_QUESTIONS.forEach(q => {
+      const btn = document.createElement("button");
+      btn.className = "sample-btn";
+      btn.textContent = q;
+      btn.addEventListener("click", () => ask(q));
+      samplesGrid.appendChild(btn);
+    });
+
+    // Textarea auto-resize & enable button
+    questionEl.addEventListener("input", () => {
+      questionEl.style.height = "auto";
+      questionEl.style.height = Math.min(questionEl.scrollHeight, 120) + "px";
+      sendBtn.disabled = !questionEl.value.trim() || loading;
+    });
+
+    questionEl.addEventListener("keydown", e => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        if (!sendBtn.disabled) ask(questionEl.value);
+      }
+    });
+
+    sendBtn.addEventListener("click", () => {
+      if (!sendBtn.disabled) ask(questionEl.value);
+    });
+
+    function scrollBottom() {
+      document.getElementById("bottom").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function addUserMessage(text) {
+      const wrap = document.createElement("div");
+      wrap.className = "msg-user";
+      wrap.innerHTML = `
+        <div class="msg-user-bubble">
+          <span class="msg-label">Seeker</span>
+          ${escHtml(text)}
+        </div>`;
+      messagesEl.appendChild(wrap);
+      scrollBottom();
+    }
+
+    function addOracleMessage(text, sources = []) {
+      const wrap = document.createElement("div");
+      wrap.className = "msg-oracle";
+
+      let sourcesHtml = "";
+      if (sources.length > 0) {
+        sourcesHtml = `<div class="sources-row">
+          ${sources.map(s => `<a class="source-chip" href="${s.url}" target="_blank" rel="noopener">${escHtml(s.label)}</a>`).join("")}
+        </div>`;
+      }
+
+      wrap.innerHTML = `
+        <div class="msg-oracle-header">
+          <div class="msg-oracle-header-line-l"></div>
+          <span class="msg-oracle-name">Zoharn</span>
+          <div class="msg-oracle-header-line-r"></div>
+        </div>
+        <div>${formatText(text)}</div>
+        ${sourcesHtml}`;
+      messagesEl.appendChild(wrap);
+      scrollBottom();
+    }
+
+    function addThinking() {
+      const el = document.createElement("div");
+      el.className = "thinking";
+      el.id = "thinking";
+      el.innerHTML = `
+        <div class="dots">
+          <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+        </div>
+        <span class="thinking-label">Consulting the sacred archives...</span>`;
+      messagesEl.appendChild(el);
+      scrollBottom();
+      return el;
+    }
+
+    function removeThinking() {
+      document.getElementById("thinking")?.remove();
+    }
+
+    function addError(msg) {
+      const el = document.createElement("div");
+      el.className = "error-msg";
+      el.textContent = "⚠ " + msg;
+      messagesEl.appendChild(el);
+      scrollBottom();
+    }
+
+    function formatText(text) {
+      // Convert URLs to links, preserve line breaks
+      return escHtml(text)
+        .replace(/https?:\/\/[^\s<>"]+/g, url =>
+          `<a href="${url}" target="_blank" rel="noopener" style="color:var(--gold);border-bottom:1px solid rgba(200,169,110,0.3);word-break:break-all;">${url}</a>`)
+        .replace(/\n/g, "<br>");
+    }
+
+    function escHtml(s) {
+      return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+
+    async function ask(q) {
+      if (!q.trim() || loading) return;
+      loading = true;
+      sendBtn.disabled = true;
+      eyeEl.classList.add("pulse");
+
+      // Hide samples after first question
+      samplesEl.style.display = "none";
+
+      const question = q.trim();
+      questionEl.value = "";
+      questionEl.style.height = "auto";
+
+      // Add to history and display
+      conversationHistory.push({ role: "user", content: question });
+      addUserMessage(question);
+      const thinkingEl = addThinking();
+
+      try {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            question,
+            messages: conversationHistory.slice(-12), // last 6 exchanges
+          }),
+        });
+
+        removeThinking();
+
+        if (!res.ok) {
+          const errText = await res.text();
+          let errMsg;
+          try { errMsg = JSON.parse(errText).error; } catch { errMsg = errText; }
+          throw new Error(errMsg || `HTTP ${res.status}`);
+        }
+
+        const data = await res.json();
+        const answer = data.answer || "The oracle is silent.";
+        const sources = data.sources || [];
+
+        conversationHistory.push({ role: "assistant", content: answer });
+        addOracleMessage(answer, sources);
+
+        // If we got an Ollama error, show config banner
+        if (answer.includes("Could not reach Ollama") || answer.includes("OLLAMA_URL")) {
+          configBanner.classList.add("visible");
+        }
+
+      } catch (err) {
+        removeThinking();
+        addError(err.message || "The lodge veil has obscured the answer. Check your Ollama connection.");
+        if (err.message && err.message.toLowerCase().includes("ollama")) {
+          configBanner.classList.add("visible");
+        }
+        // Remove failed message from history
+        conversationHistory.pop();
+      }
+
+      loading = false;
+      eyeEl.classList.remove("pulse");
+      sendBtn.disabled = !questionEl.value.trim();
+    }
+  </script>
+</body>
+</html>
