@@ -2,7 +2,7 @@
 // Scrapes sacred-texts.com → sends to Groq (free) → returns oracle answer
 
 const GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions";
-const GROQ_MODEL   = "llama-3.3-70b-versatile"; // free, fast, smart
+const GROQ_MODEL   = "openai/gpt-oss-120b"; // free, fast, smart
 
 const KEYWORD_MAP = [
   { keywords: ["hiram", "abiff", "widow", "son"],             url: "https://sacred-texts.com/mas/md/md08.htm", label: "Morals & Dogma — Ch.8: Hiram Abiff" },
@@ -124,7 +124,7 @@ export async function handler(event) {
     const res = await fetch(GROQ_API_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json", "Authorization": `Bearer ${GROQ_API_KEY}` },
-      body: JSON.stringify({ model: GROQ_MODEL, messages: groqMessages, max_tokens: 900, temperature: 0.72 }),
+      body: JSON.stringify({ model: GROQ_MODEL, messages: groqMessages, max_tokens: 2000, temperature: 0.72, reasoning_effort: "low", include_reasoning: false }),
     });
 
     if (!res.ok) {
