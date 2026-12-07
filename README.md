@@ -41,3 +41,7 @@ Anyone who visits your netlify.app URL can use it immediately. No setup on their
 - netlify.toml        — Routes /api/chat to function
 - netlify/functions/chat.js  — Scrapes sacred-texts.com + calls Groq
 - README.md           — This file
+
+## License
+
+MIT. See `LICENSE`.

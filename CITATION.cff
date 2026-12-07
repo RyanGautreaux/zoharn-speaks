@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Zoharn Speaks: Oracle of the Craft"
+type: software
+authors:
+  - family-names: Gautreaux
+    given-names: Ryan J.
+    orcid: "https://orcid.org/0000-0002-2804-4668"
+version: 1.0.0
+date-released: 2026-12-07
+license: MIT
+repository-code: "https://github.com/RyanGautreaux/zoharn-speaks"
+abstract: "Answers questions about Masonic tradition from public-domain texts on sacred-texts.com. A serverless function retrieves relevant pages and passes them to a Groq-hosted language model, which replies with citations to the source pages."
+keywords:
+  - Freemasonry
+  - religious studies
+  - digital humanities
+  - question answering
+  - retrieval-augmented generation
