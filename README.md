@@ -1,5 +1,7 @@
 # 🔺 Zoharn Speaks — Oracle of the Craft
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24957634.svg)](https://doi.org/10.5281/zenodo.24957634)
+
 Free Masonic oracle powered by Groq (free LLM API) + sacred-texts.com.
 Deploy once to Netlify → share the link → works instantly for everyone.
 
@@ -45,3 +47,7 @@ Anyone who visits your netlify.app URL can use it immediately. No setup on their
 ## License
 
 MIT. See `LICENSE`.
+
+## Citation
+
+Gautreaux, R. J. (2026). *Zoharn Speaks: Oracle of the Craft* [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24957634
